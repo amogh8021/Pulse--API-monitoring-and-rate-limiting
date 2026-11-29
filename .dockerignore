@@ -1,0 +1,10 @@
+.git
+.env
+target
+.idea
+.agents
+.aws
+.codex
+
+frontend
+*.zip

@@ -1,0 +1,22 @@
+spring:
+  mvc:
+    problemdetails:
+      enabled: true
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/api_monitor}
+    username: ${DATABASE_USER:api_monitor}
+    password: ${DATABASE_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+app:
+  jwt-secret: ${JWT_SECRET}
+  admin-email: ${ADMIN_EMAIL:}
+  admin-password: ${ADMIN_PASSWORD:}
+  approved-targets: ${APPROVED_TARGETS:}
