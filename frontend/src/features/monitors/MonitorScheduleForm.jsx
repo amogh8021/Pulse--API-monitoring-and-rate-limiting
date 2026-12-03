@@ -14,6 +14,7 @@ export default function MonitorScheduleForm({ monitor, refresh }) {
             enabled: values.enabled === 'on',
             intervalSeconds: values.interval ? Number(values.interval) : null,
             failureThreshold: Number(values.threshold),
+            recoveryThreshold: Number(values.recoveryThreshold),
           });
           refresh();
         }}
@@ -40,6 +41,17 @@ export default function MonitorScheduleForm({ monitor, refresh }) {
             min={1}
             max={10}
             defaultValue={monitor.failureThreshold}
+            required
+          />
+        </label>
+        <label>
+          Consecutive successes to resolve incident
+          <input
+            name="recoveryThreshold"
+            type="number"
+            min={1}
+            max={10}
+            defaultValue={monitor.recoveryThreshold ?? 1}
             required
           />
         </label>

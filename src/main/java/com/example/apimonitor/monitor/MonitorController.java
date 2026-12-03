@@ -42,7 +42,7 @@ public class MonitorController {
             @PathVariable Long applicationId, @PathVariable Long monitorId,
             @Valid @RequestBody ScheduleRequest request) {
         monitors.configure(user.id(), applicationId, monitorId, request.enabled(),
-                request.intervalSeconds(), request.failureThreshold());
+                request.intervalSeconds(), request.failureThreshold(), request.recoveryThreshold());
     }
 
     @PutMapping("/{monitorId}/credentials")
@@ -74,7 +74,7 @@ public class MonitorController {
             String expectedMediaType) {}
 
     public record ScheduleRequest(@NotNull Boolean enabled, @Min(60) @Max(86400) Integer intervalSeconds,
-            @NotNull @Min(1) @Max(10) Integer failureThreshold) {}
+            @NotNull @Min(1) @Max(10) Integer failureThreshold, @Min(1) @Max(10) Integer recoveryThreshold) {}
 
     public record CreateMonitorRequest(
             @NotBlank @Size(max = 100) String name,

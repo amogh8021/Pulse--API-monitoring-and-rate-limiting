@@ -44,19 +44,22 @@ public class MonitoringOperations {
         State state = jdbc.sql("""
                 UPDATE monitors m
                 SET consecutive_failures = CASE WHEN :passed THEN 0
-                    ELSE least(m.consecutive_failures + 1, m.failure_threshold) END
+                    ELSE least(m.consecutive_failures + 1, m.failure_threshold) END,
+                    consecutive_successes = CASE WHEN :passed
+                        THEN least(m.consecutive_successes + 1, m.recovery_threshold) ELSE 0 END
                 FROM applications a WHERE m.id = :id AND a.id = m.application_id
-                RETURNING m.consecutive_failures, m.failure_threshold, a.owner_id
+                RETURNING m.consecutive_failures, m.failure_threshold,
+                    m.consecutive_successes >= m.recovery_threshold AS recovered, a.owner_id
                 """).param("passed", passed).param("id", execution.getMonitorId())
-                .query((row, index) -> new State(row.getInt(1), row.getInt(2), row.getLong(3))).single();
+                .query((row, index) -> new State(row.getInt(1), row.getInt(2), row.getBoolean(3), row.getLong(4))).single();
 
-        if (passed) {
+        if (state.recovered()) {
             jdbc.sql("""
                     UPDATE incidents SET resolved_at = greatest(:checkedAt, opened_at)
                     WHERE monitor_id = :monitor AND resolved_at IS NULL RETURNING id
                     """).param("checkedAt", checkedAt).param("monitor", execution.getMonitorId())
                     .query(Long.class).optional().ifPresent(id -> notifyOwner(state.ownerId(), id, "RECOVERED"));
-        } else if (state.failures() >= state.threshold()) {
+        } else if (!passed && state.failures() >= state.threshold()) {
             jdbc.sql("""
                     INSERT INTO incidents (monitor_id, opened_at, outcome)
                     VALUES (:monitor, :checkedAt, :outcome)
@@ -77,5 +80,5 @@ public class MonitoringOperations {
 
     public record DueMonitor(long monitorId, long applicationId, long ownerId) {}
 
-    private record State(int failures, int threshold, long ownerId) {}
+    private record State(int failures, int threshold, boolean recovered, long ownerId) {}
 }

@@ -34,6 +34,9 @@ public class Monitor {
     @Column(nullable = false)
     private int failureThreshold = 2;
 
+    @Column(nullable = false)
+    private int recoveryThreshold = 1;
+
     private String bearerCiphertext;
     private Integer maxLatencyMs;
     private String expectedMediaType;

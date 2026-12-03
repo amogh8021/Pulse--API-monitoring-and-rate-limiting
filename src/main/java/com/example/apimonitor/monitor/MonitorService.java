@@ -40,14 +40,16 @@ public class MonitorService {
 
     @Transactional
     public void configure(Long ownerId, Long applicationId, Long monitorId, boolean enabled,
-            Integer intervalSeconds, int failureThreshold) {
+            Integer intervalSeconds, int failureThreshold, Integer recoveryThreshold) {
         requireOwned(ownerId, applicationId, monitorId);
         jdbc.sql("""
                 UPDATE monitors SET enabled = :enabled, interval_seconds = :interval,
                     failure_threshold = :threshold, consecutive_failures = 0,
+                    recovery_threshold = coalesce(:recoveryThreshold, recovery_threshold), consecutive_successes = 0,
                     next_check_at = CASE WHEN :enabled THEN now() + cast(:interval as integer) * interval '1 second' END
                 WHERE id = :id
                 """).param("enabled", enabled).param("interval", intervalSeconds, java.sql.Types.INTEGER)
+                .param("recoveryThreshold", recoveryThreshold, java.sql.Types.INTEGER)
                 .param("threshold", failureThreshold).param("id", monitorId).update();
     }
 

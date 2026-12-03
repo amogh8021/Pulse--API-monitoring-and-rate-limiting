@@ -77,7 +77,7 @@ All paths below are relative to `/api/v1`. Send the access token as a Bearer tok
 | GET | `/analytics` | Summarize execution outcomes and latency |
 | PATCH | `/admin/users/{id}/status` | Enable or disable a regular account |
 
-Send `{"enabled":true,"intervalSeconds":60,"failureThreshold":2}` to the schedule endpoint. New monitors start with manual checks enabled. Omit `intervalSeconds` to use manual checks only. Setting `enabled` to false pauses both types of checks. Allowed intervals run from 60 to 86,400 seconds. A monitor opens one incident after the configured number of consecutive failures and resolves it on the next successful check. Both transitions create inbox notifications. For the next page of incidents or notifications, pass the last ID as `before`.
+Send `{"enabled":true,"intervalSeconds":60,"failureThreshold":2}` to the schedule endpoint. New monitors start with manual checks enabled. Omit `intervalSeconds` to use manual checks only. Setting `enabled` to false pauses both types of checks. Allowed intervals run from 60 to 86,400 seconds. A monitor opens one incident after the configured number of consecutive failures and resolves it after the configured number of consecutive successful checks. Set `recoveryThreshold` in the same schedule request to change the default of one. Both transitions create inbox notifications. For the next page of incidents or notifications, pass the last ID as `before`.
 
 Refresh and logout take `{"refreshToken":"…"}`. A refresh token rotates on use and expires seven days after issuance. Logout revokes the submitted refresh token. Previously issued access tokens expire on their original schedule.
 
