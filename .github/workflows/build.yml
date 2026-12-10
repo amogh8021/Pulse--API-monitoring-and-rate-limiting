@@ -32,3 +32,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+
+  render-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f Dockerfile.render -t pulse-render-preview .
