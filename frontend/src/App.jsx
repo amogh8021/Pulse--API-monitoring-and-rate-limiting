@@ -35,8 +35,10 @@ export default function App() {
     );
   }
 
+  const Router = import.meta.env.VITE_HASH_ROUTER === 'true' ? HashRouter : BrowserRouter;
+
   return (
-    <BrowserRouter>
+    <Router>
       <Routes>
         <Route path="/" element={<LandingPage theme={theme} />} />
         <Route path="/demo" element={<DemoPage theme={theme} />} />
@@ -163,6 +165,6 @@ export default function App() {
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </BrowserRouter>
+    </Router>
   );
 }

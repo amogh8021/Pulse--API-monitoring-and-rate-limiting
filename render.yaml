@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: pulse-workspace-preview
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile.render
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SERVER_PORT
+        value: '8080'
+      - key: DATABASE_HOST
+        fromDatabase:
+          name: pulse-workspace-preview-db
+          property: host
+      - key: DATABASE_USER
+        fromDatabase:
+          name: pulse-workspace-preview-db
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: pulse-workspace-preview-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONITOR_ENCRYPTION_KEY
+        generateValue: true
+      - key: APPROVED_TARGETS
+        value: http://127.0.0.1:8080/actuator/health
+      - key: JAVA_TOOL_OPTIONS
+        value: '-XX:MaxRAMPercentage=55'
+
+databases:
+  - name: pulse-workspace-preview-db
+    databaseName: api_monitor
+    plan: free
+    region: oregon
+    postgresMajorVersion: '18'
+    ipAllowList: []

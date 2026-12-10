@@ -1,0 +1,12 @@
+.git
+.env
+target
+.idea
+.agents
+.aws
+.codex
+
+frontend/.env*
+frontend/node_modules
+frontend/dist
+*.zip

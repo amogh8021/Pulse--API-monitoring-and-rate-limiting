@@ -4,6 +4,10 @@
 
 The Spring Boot backend signs users in, groups GET monitors by application, runs manual and scheduled checks, opens incidents, and provides an in-app notification inbox, execution analytics, and inbound rate limiting. It uses Java 21, Maven, Spring Security, PostgreSQL, Flyway, Lombok, and MapStruct.
 
+## Render preview
+
+The included Render Blueprint builds the same-origin frontend and API into a single Docker image. It provisions private PostgreSQL and generates the signing and encryption keys. The hosted workspace only sends checks to its own health endpoint by default. The free database expires after 30 days, and the free web service sleeps when idle. Use the public sample workspace above for an always-available walkthrough.
+
 ## Run locally
 
 1. Copy `.env.example` to `.env`. Set a database password and generate a JWT signing key with `openssl rand -base64 32`.
