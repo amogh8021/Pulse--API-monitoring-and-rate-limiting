@@ -1,4 +1,6 @@
-# API Monitoring & Rate Limiting Platform
+# Pulse — API Monitoring & Rate Limiting
+
+[Open the live sample workspace](https://amogh8021.github.io/Pulse--API-monitoring-and-rate-limiting/) to explore uptime and latency with preloaded data. For scheduled and on-demand checks against real endpoints, follow the local setup below.
 
 The Spring Boot backend signs users in, groups GET monitors by application, runs manual and scheduled checks, opens incidents, and provides an in-app notification inbox, execution analytics, and inbound rate limiting. It uses Java 21, Maven, Spring Security, PostgreSQL, Flyway, Lombok, and MapStruct.
 
@@ -109,4 +111,3 @@ The API Tester submits checks against an existing GET monitor. Configure approve
 
 - Built a full-stack API monitoring dashboard with scheduled and on-demand health checks, execution history, and availability and latency analytics.
 - Implemented JWT sessions with refresh-token rotation, per-account rate limits, and incident detection with in-app and SMTP notifications.
-# Pulse--API-monitoring-and-rate-limiting
