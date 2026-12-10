@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import Brand from '../components/Brand.jsx';
 import ThemeToggle from '../components/ThemeToggle.jsx';
 
-export default function DocumentationPage({ theme }) {
+export default function DocumentationPage({ theme, sampleOnly = false }) {
   return (
     <div className="landing">
       <header>
@@ -13,6 +13,14 @@ export default function DocumentationPage({ theme }) {
       </header>
       <main className="docs">
         <h1>Documentation</h1>
+        {sampleOnly && (
+          <p>
+            This public demo uses sample data. To run live checks, follow the{' '}
+            <a href="https://github.com/amogh8021/Pulse--API-monitoring-and-rate-limiting#run-locally">
+              full-stack setup guide
+            </a>.
+          </p>
+        )}
         <h2>Set up a monitor</h2>
         <ol>
           <li>Create an account and add an application.</li>
@@ -26,8 +34,8 @@ export default function DocumentationPage({ theme }) {
           latest check failed without opening an incident. Pending means no checks have run. Paused means
           the monitor is disabled.
         </p>
-        <Link to="/workspace">
-          Open workspace <ArrowRight size={16} />
+        <Link to={sampleOnly ? '/demo' : '/workspace'}>
+          {sampleOnly ? 'Open sample workspace' : 'Open workspace'} <ArrowRight size={16} />
         </Link>
       </main>
     </div>
