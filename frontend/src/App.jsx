@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import AdminPage from './features/admin/AdminPage';
 import AlertsPage from './features/alerts/AlertsPage';
 import AnalyticsPage from './features/analytics/AnalyticsPage';
@@ -22,6 +22,18 @@ import LandingPage from './pages/LandingPage';
 
 export default function App() {
   const theme = useTheme();
+
+  if (import.meta.env.VITE_SAMPLE_ONLY === 'true') {
+    return (
+      <HashRouter>
+        <Routes>
+          <Route path="/demo" element={<DemoPage theme={theme} sampleOnly />} />
+          <Route path="/docs" element={<DocumentationPage theme={theme} sampleOnly />} />
+          <Route path="*" element={<Navigate to="/demo" replace />} />
+        </Routes>
+      </HashRouter>
+    );
+  }
 
   return (
     <BrowserRouter>
