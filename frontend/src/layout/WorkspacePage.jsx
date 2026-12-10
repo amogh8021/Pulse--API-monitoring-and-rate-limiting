@@ -17,17 +17,15 @@ export default function WorkspacePage({
           <h1>{title}</h1>
           <p>{description}</p>
         </div>
-        {demo ? (
+        {showCreate && (demo ? (
           <Link className="primary" to="/register">
             Create account <ArrowRight size={16} />
           </Link>
         ) : (
-          showCreate && (
-            <Link className="primary" to="/workspace/monitors/new">
-              <Plus size={16} /> Create monitor
-            </Link>
-          )
-        )}
+          <Link className="primary" to="/workspace/monitors/new">
+            <Plus size={16} /> Create monitor
+          </Link>
+        ))}
       </div>
       {children}
     </>
